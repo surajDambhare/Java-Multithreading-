@@ -1,0 +1,66 @@
+package com.devforge.multithreadingbasics.basics;
+
+/*
+6. interrupt(): Interrupts the thread. If the thread is blocked in a call to wait(), sleep(), or join(), it will throw an InterruptedException.
+
+7. yield(): Thread.yield() is a static method that suggests the current thread temporarily pause its execution to allow other threads of the same
+or higher priority to execute. It’s important to note that yield() is just a hint to the thread scheduler, and the actual behavior may vary depending
+on the JVM and OS.
+*/
+
+public class ThreadYieldAndInterruptMethods extends Thread{
+   public ThreadYieldAndInterruptMethods(String name){
+       super(name);
+   }
+
+    @Override
+    public void run() {
+//        these code for interrupt() method.
+//        try {
+//            Thread.sleep(1000);
+//            System.out.println("Thread is running....");
+//        } catch (InterruptedException e) {
+//            System.out.println("Thread Interrupted....." + e);
+//        }
+
+        //here logic for understand the Thread.yield()
+        for (int i = 0; i < 5; i++) {
+            System.out.println(Thread.currentThread().getName() + " is running...");
+//            Thread.yield();
+        }
+    }
+
+    public static void main(String[] args) {
+        ThreadYieldAndInterruptMethods t1 = new ThreadYieldAndInterruptMethods("T1 Thread");
+        ThreadYieldAndInterruptMethods t2 = new ThreadYieldAndInterruptMethods("T2 Thread");
+        t1.start();
+        t2.start();
+
+
+        //With yield() method it will chance every thread to complete the some iteration first then second thread
+        // output response
+//        T1 Thread is running...
+//        T2 Thread is running...
+//        T1 Thread is running...
+//        T2 Thread is running...
+//        T1 Thread is running...
+//        T2 Thread is running...
+//        T1 Thread is running...
+//        T2 Thread is running...
+//        T1 Thread is running...
+//        T2 Thread is running...
+
+// Without yield() methods we are not giving the hint to execute other thread first then execute this thread after sometime.
+
+//        T2 Thread is running...
+//        T2 Thread is running...
+//        T2 Thread is running...
+//        T2 Thread is running...
+//        T2 Thread is running...
+//        T1 Thread is running...
+//        T1 Thread is running...
+//        T1 Thread is running...
+//        T1 Thread is running...
+//        T1 Thread is running...
+    }
+}
